@@ -7,7 +7,7 @@ services:
     region: frankfurt
     healthCheckPath: /healthz
     image:
-      url: docker.io/n8nio/n8n:stable
+      url: docker.io/n8nio/n8n:3.7.6
     envVars:
       - key: PORT
         value: "5678"
@@ -18,21 +18,17 @@ services:
       - key: DB_POSTGRESDB_PORT
         value: "5432"
       - key: DB_POSTGRESDB_DATABASE
-        value: postgres
+        sync: false
       - key: DB_POSTGRESDB_USER
-        value: postgres
+        sync: false
       - key: DB_POSTGRESDB_PASSWORD
         sync: false
       - key: DB_POSTGRESDB_SSL_ENABLED
         value: "true"
       - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
-        value: "false"
+        value: "true"
       - key: N8N_ENCRYPTION_KEY
-        sync: false
-      - key: WEBHOOK_URL
-        sync: false
-      - key: N8N_EDITOR_BASE_URL
-        sync: false
+        generateValue: true
       - key: N8N_PROTOCOL
         value: https
       - key: N8N_PORT
@@ -46,6 +42,6 @@ services:
       - key: N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS
         value: "true"
       - key: GENERIC_TIMEZONE
-        value: Europe/Warsaw
+        value: Europe/Moscow
       - key: TZ
-        value: Europe/Warsaw
+        value: Europe/Moscow
