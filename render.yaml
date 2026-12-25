@@ -5,10 +5,12 @@ services:
     runtime: image
     plan: free
     region: frankfurt
-    autoDeployTrigger: commit
+    healthCheckPath: /healthz
     image:
-      url: docker.io/n8nio/n8n:latest
+      url: docker.io/n8nio/n8n:stable
     envVars:
+      - key: PORT
+        value: "5678"
       - key: DB_TYPE
         value: postgresdb
       - key: DB_POSTGRESDB_HOST
@@ -44,4 +46,6 @@ services:
       - key: N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS
         value: "true"
       - key: GENERIC_TIMEZONE
+        value: Europe/Warsaw
+      - key: TZ
         value: Europe/Warsaw
